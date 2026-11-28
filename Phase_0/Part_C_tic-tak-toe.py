@@ -23,6 +23,19 @@ def empty_squares(board):
             result.append(i)        
     return result
 
-print(empty_squares(board))
+# print(empty_squares(board))
 
-print_board(board)
+# print_board(board)
+
+win_lines=[
+       (0,1,2),(3,4,5),(6,7,8),
+       (0,3,6),(1,4,7),(2,5,8),
+       (0,4,8),(2,4,6)
+    
+]
+
+def winner(board):
+    for a,b,c in win_lines:
+       if board[a] == board[b] == board[c] and board[a] != " ":
+           return board[a]
+    return None   
